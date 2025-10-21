@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة كلية الهندسة وتقنية المعلومات</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --info-color: #17a2b8;
+        }
+        * {
+            margin: 0;
+            
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* تنسيقات الرأس */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info span {
+            margin-left: 10px;
+        }
+        
+        /* تنسيقات التنقل */
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.5rem 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-menu li {
+            margin-left: 15px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            display: block;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        /* تنسيقات المحتوى الرئيسي */
+        main {
+            padding: 2rem 0;
+            min-height: calc(100vh - 160px);
+        }
+        
+        .page-title {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        /* تنسيقات الجداول */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--light-color);
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* تنسيقات النماذج */
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        /* تنسيقات التذييل */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        
+        /* تنسيقات الصفحات المخفية */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* تنسيقات الاستجابة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-info {
+                margin-top: 10px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 0;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+        
+        /* تنسيقات إضافية */
+        .tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .schedule-table {
+            margin-top: 1rem;
+        }
+        
+        .schedule-table th {
+            background-color: var(--info-color);
+            color: white;
+        }
+        
+        .schedule-table td {
+            text-align: center;
+        }
+        
+        .lecture-cell {
+            background-color: #e8f4fc;
+            border-radius: 4px;
+            padding: 5px;
+            margin: 2px;
+        }
+        
+        .faculty-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .faculty-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+        
+        .faculty-info {
+            flex: 1;
+        }
+        
+        .faculty-actions {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* تنسيقات النوافذ المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 1rem;
+        }
+        
+        .modal-footer {
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        /* تنسيقات عرض التفاصيل */
+        .detail-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            color: #555;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>نظام إدارة كلية الهندسة وتقنية المعلومات</h1>
+                </div>
+                <div class="user-info">
+                    <span>مرحباً، أحمد محمد</span>
+                    <button id="logout-btn">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-page="dashboard">لوحة التحكم</a></li>
+                <li><a href="#" class="nav-link" data-page="student-registration">تسجيل الطلاب</a></li>
+                <li><a href="#" class="nav-link" data-page="academic-files">الملفات الأكاديمية</a></li>
+                <li><a href="#" class="nav-link" data-page="personal-records">السجلات الشخصية</a></li>
+                <li><a href="#" class="nav-link" data-page="specializations">التخصصات والخطط الدراسية</a></li>
+                <li><a href="#" class="nav-link" data-page="faculty">أعضاء هيئة التدريس</a></li>
+                <li><a href="#" class="nav-link" data-page="teaching-schedule">الجداول التدريسية</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <div class="container">
+            <!-- لوحة التحكم -->
+            <div id="dashboard" class="page active">
+                <h2 class="page-title">لوحة التحكم</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon">👨‍🎓</div>
+                        <h3>إجمالي الطلاب</h3>
+                        <p>1,250 طالب</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h3>التخصصات المتاحة</h3>
+                        <p>8 تخصصات</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">👨‍🏫</div>
+                        <h3>أعضاء هيئة التدريس</h3>
+                        <p>45 عضو</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📋</div>
+                        <h3>طلبات التسجيل الجديدة</h3>
+                        <p>15 طلب</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📊</div>
+                        <h3>النسبة المئوية للتخرج</h3>
+                        <p>87%</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📅</div>
+                        <h3>المحاضرات اليوم</h3>
+                        <p>22 محاضرة</p>
+                    </div>
+                </div>
+                
+                <h3 class="page-title">الطلاب الجدد</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الرقم الجامعي</th>
+                                <th>اسم الطالب</th>
+                                <th>التخصص</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20231001</td>
+                                <td>محمد أحمد</td>
+                                <td>هندسة الحاسوب</td>
+                                <td>2023-09-01</td>
+                                <td>مسجل</td>
+                            </tr>
+                            <tr>
+                                <td>20231002</td>
+                                <td>فاطمة خالد</td>
+                                <td>هندسة البرمجيات</td>
+                                <td>2023-09-02</td>
+                                <td>مسجل</td>
+                            </tr>
+                            <tr>
+                                <td>20231003</td>
+                                <td>علي محمود</td>
+                                <td>هندسة الشبكات</td>
+                                <td>2023-09-03</td>
+                                <td>مسجل</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- صفحة تسجيل الطلاب -->
+            <div id="student-registration" class="page">
+                <h2 class="page-title">تسجيل الطلاب</h2>
+                
+                <div class="form-container">
+                    <form id="registration-form">
+                        <div class="form-group">
+                            <label for="student-name">اسم الطالب</label>
+                            <input type="text" id="student-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="student-id">الرقم الجامعي</label>
+                            <input type="text" id="student-id" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialization">التخصص</label>
+                            <select id="specialization" required>
+                                <option value="">اختر التخصص</option>
+                            
+                                <option value="software">أمن سيبراني</option>
+                                <option value="networks">نظم معلومات</option>
+                                <option value="electronics">هندسة علوم حاسوب</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="registration-date">تاريخ التسجيل</label>
+                            <input type="date" id="registration-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="student-status">الحالة</label>
+                            <select id="student-status" required>
+                                <option value="registered">مسجل</option>
+                                <option value="pending">قيد الانتظار</option>
+                                <option value="rejected">مرفوض</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit">تسجيل الطالب</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- صفحة الملفات الأكاديمية -->
+            <div id="academic-files" class="page">
+                <h2 class="page-title">الملفات الأكاديمية</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الرقم الجامعي</th>
+                                <th>اسم الطالب</th>
+                                <th>المعدل التراكمي</th>
+                                <th>الساعات المنجزة</th>
+                                <th>المستوى</th>
+                
+                
+            
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20231001</td>
+                                <td>محمد أحمد</td>
+                                <td>3.75</td>
+                                <td>90</td>
+                                <td>السنة الرابعة</td>
+                                <td>
+                                    <button class="btn-success view-details">عرض التفاصيل</button>
+                                    <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>20231002</td>
+                                <td>فاطمة خالد</td>
+                                <td>3.92</td>
+                                <td>85</td>
+                                <td>السنة الثالثة</td>
+                                <td>
+                                    <button class="btn-success view-details">عرض التفاصيل</button>
+                                    <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>20231003</td>
+                                <td>علي محمود</td>
+                                <td>3.45</td>
+                                <td>75</td>
+                                <td>السنة الثالثة</td>
+                                <td>
+                                    <button class="btn-success view-details">عرض التفاصيل</button>
+                                    <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- صفحة السجلات الشخصية -->
+            <div id="personal-records" class="page">
+                <h2 class="page-title">السجلات الشخصية</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الرقم الجامعي</th>
+                                <th>اسم الطالب</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>رقم الهاتف</th>
+                                <th>العنوان</th>
+                                  </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20231001</td>
+                                <td>محمد أحمد</td>
+                                <td>m.ahmed@university.edu</td>
+                                <td>0551234567</td>
+                                <td>الرياض، حي النخيل</td>
+                                <td>
+        
+            <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>20231002</td>
+                                <td>فاطمة خالد</td>
+                                <td>f.khaled@university.edu</td>
+                                <td>0557654321</td>
+                                <td>جدة، حي الصفا</td>
+                                <td>
+                                    <button class="btn-success view-details">عرض التفاصيل</button>
+                                    <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>20231003</td>
+                                <td>علي محمود</td>
+                                <td>a.mahmoud@university.edu</td>
+                                <td>0559876543</td>
+                                <td>الدمام، حي الثقبة</td>
+                                <td>
+                                    <button class="btn-success view-details">عرض التفاصيل</button>
+                                    <button class="btn-warning edit-item">تعديل</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- صفحة التخصصات والخطط الدراسية -->
+            <div id="specializations" class="page">
+                <h2 class="page-title">التخصصات والخطط الدراسية</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>هندسة الحاسوب</h3>
+                        <p>عدد الطلاب: 320</p>
+                        <p>المقررات: 45</p>
+                        <button class="btn-success">عرض الخطة</button>
+                    </div>
+                    <div class="card">
+                        <h3>هندسة البرمجيات</h3>
+                        <p>عدد الطلاب: 280</p>
+                        <p>المقررات: 42</p>
+                        <button class="btn-success">عرض الخطة</button>
+                    </div>
+                    <div class="card">
+                        <h3>هندسة الشبكات</h3>
+                        <p>عدد الطلاب: 190</p>
+                        <p>المقررات: 40</p>
+                        <button class="btn-success">عرض الخطة</button>
+                    </div>
+                    <div class="card">
+                        <h3>هندسة الإلكترونيات</h3>
+                        <p>عدد الطلاب: 210</p>
+                        <p>المقررات: 44</p>
+                        <button class="btn-success">عرض الخطة</button>
+                    </div>
+                </div>
+                
+                <h3 class="page-title">الخطط الدراسية</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>التخصص</th>
+                                <th>السنة الأولى</th>
+                                <th>السنة الثانية</th>
+                                <th>السنة الثالثة</th>
+                                <th>السنة الرابعة</th>
+                                <th>السنة الخامسة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>هندسة الحاسوب</td>
+                                <td>32 ساعة</td>
+                                <td>34 ساعة</td>
+                                <td>36 ساعة</td>
+                                <td>34 ساعة</td>
+                                <td>24 ساعة</td>
+                            </tr>
+                            <tr>
+                                <td>هندسة البرمجيات</td>
+                                <td>32 ساعة</td>
+                                <td>34 ساعة</td>
+                                <td>35 ساعة</td>
+                                <td>33 ساعة</td>
+                                <td>26 ساعة</td>
+                            </tr>
+                            <tr>
+                                <td>هندسة الشبكات</td>
+                                <td>32 ساعة</td>
+                                <td>34 ساعة</td>
+                                <td>35 ساعة</td>
+                                <td>33 ساعة</td>
+                                <td>26 ساعة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- صفحة أعضاء هيئة التدريس -->
+            <div id="faculty" class="page">
+                <h2 class="page-title">
+                    أعضاء هيئة التدريس
+                    <button class="btn-success" id="add-faculty-btn">إضافة عضو جديد</button>
+                </h2>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="professors">الأساتذة</div>
+                    <div class="tab" data-tab="lecturers">المحاضرون</div>
+                    <div class="tab" data-tab="assistants">المعيدون</div>
+                </div>
+                
+                <div class="tab-content active" id="professors-tab">
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">د.</div>
+                        <div class="faculty-info">
+                            <h3>د. سعيد عبدالله</h3>
+                            <p>أستاذ في هندسة الحاسوب</p>
+                            <p>البريد الإلكتروني: s.abdullah@university.edu</p>
+                            <p>رقم المكتب: 301 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">د.</div>
+                        <div class="faculty-info">
+                            <h3>د. منى السليم</h3>
+                            <p>أستاذ مساعد في هندسة البرمجيات</p>
+                            <p>البريد الإلكتروني: m.alsalem@university.edu</p>
+                            <p>رقم المكتب: 215 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">د.</div>
+                        <div class="faculty-info">
+                            <h3>د. خالد الفهد</h3>
+                            <p>أستاذ مشارك في هندسة الشبكات</p>
+                            <p>البريد الإلكتروني: k.alfahad@university.edu</p>
+                            <p>رقم المكتب: 408 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="lecturers-tab">
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">م.</div>
+                        <div class="faculty-info">
+                            <h3>م. أحمد الشمري</h3>
+                            <p>محاضر في هندسة الحاسوب</p>
+                            <p>البريد الإلكتروني: a.alshammari@university.edu</p>
+                            <p>رقم المكتب: 105 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">م.</div>
+                        <div class="faculty-info">
+                            <h3>م. فهد العتيبي</h3>
+                            <p>محاضر في هندسة البرمجيات</p>
+                            <p>البريد الإلكتروني: f.alotaibi@university.edu</p>
+                            <p>رقم المكتب: 107 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="assistants-tab">
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">م.</div>
+                        <div class="faculty-info">
+                            <h3>م. نورة القحطاني</h3>
+                            <p>معيدة في هندسة الحاسوب</p>
+                            <p>البريد الإلكتروني: n.alqahtani@university.edu</p>
+                            <p>رقم المكتب: 102 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">م.</div>
+                        <div class="faculty-info">
+                            <h3>م. عبدالله الحربي</h3>
+                            <p>معيد في هندسة الشبكات</p>
+                            <p>البريد الإلكتروني: a.alharbi@university.edu</p>
+                            <p>رقم المكتب: 104 - مبنى الهندسة</p>
+                        </div>
+                        <div class="faculty-actions">
+                            <button class="btn-success view-details">عرض التفاصيل</button>
+                            <button class="btn-warning edit-item">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- صفحة الجداول التدريسية -->
+            <div id="teaching-schedule" class="page">
+                <h2 class="page-title">الجداول التدريسية</h2>
+                
+                <div class="form-container" style="max-width: 800px;">
+                    <div class="form-group">
+                        <label for="schedule-semester">الفصل الدراسي</label>
+                        <select id="schedule-semester">
+                            <option value="first">الفصل الأول 2023/2024</option>
+                            <option value="second">الفصل الثاني 2023/2024</option>
+                            <option value="summer">الفصل الصيفي 2023/2024</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schedule-specialization">التخصص</label>
+                        <select id="schedule-specialization">
+                            <option value="all">جميع التخصصات</option>
+                            <option value="computer">هندسة الحاسوب</option>
+                            <option value="software">هندسة البرمجيات</option>
+                            <option value="networks">هندسة الشبكات</option>
+                            <option value="electronics">هندسة الإلكترونيات</option>
+                        </select>
+                    </div>
+                    
+                    <button>عرض الجدول</button>
+                </div>
+                
+                <div class="table-container schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الوقت</th>
+                                <th>الأحد</th>
+                                <th>الاثنين</th>
+                                <th>الثلاثاء</th>
+                                <th>الأربعاء</th>
+                                <th>الخميس</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>8:00 - 9:30</td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة البرمجيات</strong><br>
+                                        د. منى السليم<br>
+                                        قاعة 301
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الحاسوب</strong><br>
+                                        د. سعيد عبدالله<br>
+                                        قاعة 205
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الشبكات</strong><br>
+                                        د. خالد الفهد<br>
+                                        قاعة 310
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>9:30 - 11:00</td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الإلكترونيات</strong><br>
+                                        م. أحمد الشمري<br>
+                                        قاعة 105
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة البرمجيات</strong><br>
+                                        م. فهد العتيبي<br>
+                                        قاعة 301
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الحاسوب</strong><br>
+                                        د. سعيد عبدالله<br>
+                                        قاعة 205
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>11:00 - 12:30</td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الشبكات</strong><br>
+                                        د. خالد الفهد<br>
+                                        قاعة 310
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الإلكترونيات</strong><br>
+                
+                <br>
+        قاعة 105
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>مبادئء برمجة</strong><br>
+                                        د. منى العبسي<br>
+                                        قاعة 301
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>12:30 - 2:00</td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <stron>الرياضيات</strong><br>
+                                    
+                  بكر الحايطي                   <br>
+                                        قاعة 205
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <strong>هندسة الشبكات</strong><br>
+                                        الحميري<br>
+                                        قاعة 310
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="lecture-cell">
+                                        <stron>
+                                            
+                                    تطويرتطبيقاتالموبايل</strong><br>
+                                        م. أحمد الشمري<br>
+                                        قاعة 105
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <!-- نافذة عرض التفاصيل -->
+    <div class="modal" id="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تفاصيل العضو</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-item">
+                    <div class="detail-label">الاسم الكامل</div>
+                    <div class="detail-value" id="detail-name">د. سعيد عبدالله</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">الرتبة الأكاديمية</div>
+                    <div class="detail-value" id="detail-rank">أستاذ</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">التخصص</div>
+                    <div class="detail-value" id="detail-specialization">هندسة الحاسوب</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">البريد الإلكتروني</div>
+                    <div class="detail-value" id="detail-email">s.abdullah@university.edu</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">رقم الهاتف</div>
+                    <div class="detail-value" id="detail-phone">0551122334</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">رقم المكتب</div>
+                    <div class="detail-value" id="detail-office">301 - مبنى الهندسة</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">المقررات التي يدرسها</div>
+                    <div class="detail-value" id="detail-courses">
+                        <ul>
+                            <li>هندسة البرمجيات المتقدمة</li>
+                            <li>أمن الحاسوب</li>
+                            <li>قواعد البيانات</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">ساعات المكتب</div>
+                    <div class="detail-value" id="detail-office-hours">
+                        الأحد والثلاثاء: 10:00 ص - 12:00 م<br>
+                        الإثنين والأربعاء: 2:00 م - 4:00 م
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-warning" id="edit-from-details">تعديل</button>
+                <button class="btn-danger close-modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة/تعديل عضو -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="edit-modal-title">إضافة عضو جديد</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="faculty-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="faculty-name">الاسم الكامل</label>
+                            <input type="text" id="faculty-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="faculty-rank">الرتبة الأكاديمية</label>
+                            <select id="faculty-rank" required>
+                                <option value="">اختر الرتبة</option>
+                                <option value="professor">أستاذ</option>
+                                <option value="associate-professor">أستاذ مشارك</option>
+                                <option value="assistant-professor">أستاذ مساعد</option>
+                                <option value="lecturer">محاضر</option>
+                                <option value="teaching-assistant">معيد</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="faculty-specialization">التخصص</label>
+                            <select id="faculty-specialization" required>
+                                <option value="">اختر التخصص</option>
+                                <option value="computer">هندسة الحاسوب</option>
+                                <option value="software">هندسة البرمجيات</option>
+                                <option value="networks">هندسة الشبكات</option>
+                                <option value="electronics">هندسة الإلكترونيات</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="faculty-phone">رقم الهاتف</label>
+                            <input type="tel" id="faculty-phone" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="faculty-email">البريد الإلكتروني</label>
+                        <input type="email" id="faculty-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="faculty-office">رقم المكتب</label>
+                        <input type="text" id="faculty-office" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="faculty-courses">المقررات التي يدرسها (افصل بينها بفاصلة)</label>
+                        <textarea id="faculty-courses" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="faculty-office-hours">ساعات المكتب</label>
+                        <textarea id="faculty-office-hours" rows="3" placeholder="مثال: الأحد والثلاثاء: 10:00 ص - 12:00 م"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-success" id="save-faculty">حفظ</button>
+                <button class="btn-danger close-modal">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات تجريبية لأعضاء هيئة التدريس
+        const facultyData = {
+            'professors': [
+                {
+                    id: 1,
+                    name: 'د. سعيد عبدالله',
+                    rank: 'أستاذ',
+                    specialization: 'هندسة الحاسوب',
+                    email: 's.abdullah@university.edu',
+                    phone: '0551122334',
+                    office: '301 - مبنى الهندسة',
+                    courses: ['هندسة البرمجيات المتقدمة', 'أمن الحاسوب', 'قواعد البيانات'],
+                    officeHours: 'الأحد والثلاثاء: 10:00 ص - 12:00 م\nالإثنين والأربعاء: 2:00 م - 4:00 م'
+                },
+                {
+                    id: 2,
+                    name: 'د. منى السليم',
+                    rank: 'أستاذ مساعد',
+                    specialization: 'هندسة البرمجيات',
+                    email: 'm.alsalem@university.edu',
+                    phone: '0552233445',
+                    office: '215 - مبنى الهندسة',
+                    courses: ['تطوير تطبيقات الويب', 'هندسة البرمجيات', 'التفاعل بين الإنسان والحاسوب'],
+                    officeHours: 'الأحد والثلاثاء: 9:00 ص - 11:00 ص\nالإثنين: 1:00 م - 3:00 م'
+                },
+                {
+                    id: 3,
+                    name: 'د. خالد الفهد',
+                    rank: 'أستاذ مشارك',
+                    specialization: 'هندسة الشبكات',
+                    email: 'k.alfahad@university.edu',
+                    phone: '0553344556',
+                    office: '408 - مبنى الهندسة',
+                    courses: ['أمن الشبكات', 'هندسة الشبكات المتقدمة', 'بروتوكولات الاتصالات'],
+                    officeHours: 'الأحد والأربعاء: 11:00 ص - 1:00 م\nالثلاثاء: 10:00 ص - 12:00 م'
+                }
+            ],
+            'lecturers': [
+                {
+                    id: 4,
+                    name: 'م. أحمد الشمري',
+                    rank: 'محاضر',
+                    specialization: 'هندسة الحاسوب',
+                    email: 'a.alshammari@university.edu',
+                    phone: '0554455667',
+                    office: '105 - مبنى الهندسة',
+                    courses: ['برمجة الحاسوب', 'هياكل البيانات', 'الخوارزميات'],
+                    officeHours: 'الأحد والثلاثاء: 8:00 ص - 10:00 ص\nالإثنين: 2:00 م - 4:00 م'
+                },
+                {
+                    id: 5,
+                    name: 'م. فهد العتيبي',
+                    rank: 'محاضر',
+                    specialization: 'هندسة البرمجيات',
+                    email: 'f.alotaibi@university.edu',
+                    phone: '0555566778',
+                    office: '107 - مبنى الهندسة',
+                    courses: ['تطوير تطبيقات الجوال', 'قواعد البيانات', 'أنظمة التشغيل'],
+                    officeHours: 'الأحد والأربعاء: 1:00 م - 3:00 م\nالثلاثاء: 9:00 ص - 11:00 ص'
+                }
+            ],
+            'assistants': [
+                {
+                    id: 6,
+                    name: 'م. نورة القحطاني',
+                    rank: 'معيدة',
+                    specialization: 'هندسة الحاسوب',
+                    email: 'n.alqahtani@university.edu',
+                    phone: '0556677889',
+                    office: '102 - مبنى الهندسة',
+                    courses: ['مقدمة في البرمجة', 'رياضيات متقطعة', 'لغة إنجليزية تقنية'],
+                    officeHours: 'الأحد والثلاثاء: 10:00 ص - 12:00 م\nالإثنين: 1:00 م - 3:00 م'
+                },
+                {
+                    id: 7,
+                    name: 'م. عبدالله الحربي',
+                    rank: 'معيد',
+                    specialization: 'هندسة الشبكات',
+                    email: 'a.alharbi@university.edu',
+                    phone: '0557788990',
+                    office: '104 - مبنى الهندسة',
+                    courses: ['شبكات الحاسوب', 'اتصالات البيانات', 'أساسيات البرمجة'],
+                    officeHours: 'الأحد والأربعاء: 9:00 ص - 11:00 ص\nالثلاثاء: 2:00 م - 4:00 م'
+                }
+            ]
+        };
+
+        // متغيرات عامة
+        let currentFacultyMember = null;
+        let isEditing = false;
+
+        // التنقل بين الصفحات
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إزالة النشاط من جميع الروابط
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // إضافة النشاط للرابط المحدد
+                    this.classList.add('active');
+                    
+                    // إخفاء جميع الصفحات
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    // عرض الصفحة المحددة
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active');
+                });
+            });
+            
+            // معالجة نموذج تسجيل الطالب
+            const registrationForm = document.getElementById('registration-form');
+            if (registrationForm) {
+                registrationForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('تم تسجيل الطالب بنجاح!');
+                    this.reset();
+                });
+            }
+            
+            // زر تسجيل الخروج
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                        alert('تم تسجيل الخروج بنجاح');
+                        // في التطبيق الحقيقي، سيتم توجيه المستخدم إلى صفحة تسجيل الدخول
+                    }
+                });
+            }
+            
+            // التنقل بين تبويبات أعضاء هيئة التدريس
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // إزالة النشاط من جميع التبويبات والمحتويات
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب والمحتوى المحدد
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // فتح نافذة عرض التفاصيل
+            const viewDetailsButtons = document.querySelectorAll('.view-details');
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // في تطبيق حقيقي، سيتم جلب البيانات من قاعدة البيانات
+                    // هنا نستخدم بيانات تجريبية
+                    const facultyCard = this.closest('.faculty-card');
+                    const facultyName = facultyCard.querySelector('h3').textContent;
+                    
+                    // البحث عن العضو في البيانات
+                    let facultyMember = null;
+                    for (const category in facultyData) {
+                        facultyMember = facultyData[category].find(member => member.name === facultyName);
+                        if (facultyMember) break;
+                    }
+                    
+                    if (facultyMember) {
+                        showFacultyDetails(facultyMember);
+                    }
+                });
+            });
+            
+            // فتح نافذة التعديل
+            const editButtons = document.querySelectorAll('.edit-item');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const facultyCard = this.closest('.faculty-card');
+                    const facultyName = facultyCard.querySelector('h3').textContent;
+                    
+                    // البحث عن العضو في البيانات
+                    let facultyMember = null;
+                    for (const category in facultyData) {
+                        facultyMember = facultyData[category].find(member => member.name === facultyName);
+                        if (facultyMember) break;
+                    }
+                    
+                    if (facultyMember) {
+                        openEditModal(facultyMember);
+                    }
+                });
+            });
+            
+            // زر إضافة عضو جديد
+            const addFacultyBtn = document.getElementById('add-faculty-btn');
+            if (addFacultyBtn) {
+                addFacultyBtn.addEventListener('click', function() {
+                    openEditModal();
+                });
+            }
+            
+            // زر التعديل من نافذة التفاصيل
+            const editFromDetailsBtn = document.getElementById('edit-from-details');
+            if (editFromDetailsBtn) {
+                editFromDetailsBtn.addEventListener('click', function() {
+                    if (currentFacultyMember) {
+                        closeModal('details-modal');
+                        openEditModal(currentFacultyMember);
+                    }
+                });
+            }
+            
+            // حفظ بيانات العضو
+            const saveFacultyBtn = document.getElementById('save-faculty');
+            if (saveFacultyBtn) {
+                saveFacultyBtn.addEventListener('click', function() {
+                    saveFacultyData();
+                });
+            }
+            
+            // إغلاق النوافذ المنبثقة
+            const closeButtons = document.querySelectorAll('.close-btn, .close-modal');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+            
+            // إغلاق النوافذ عند النقر خارجها
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // عرض تفاصيل العضو
+        function showFacultyDetails(member) {
+            currentFacultyMember = member;
+            
+            document.getElementById('detail-name').textContent = member.name;
+            document.getElementById('detail-rank').textContent = member.rank;
+            document.getElementById('detail-specialization').textContent = member.specialization;
+            document.getElementById('detail-email').textContent = member.email;
+            document.getElementById('detail-phone').textContent = member.phone;
+            document.getElementById('detail-office').textContent = member.office;
+            
+            const coursesList = document.getElementById('detail-courses');
+            coursesList.innerHTML = '';
+            const ul = document.createElement('ul');
+            member.courses.forEach(course => {
+                const li = document.createElement('li');
+                li.textContent = course;
+                ul.appendChild(li);
+            });
+            coursesList.appendChild(ul);
+            
+            document.getElementById('detail-office-hours').innerHTML = member.officeHours.replace(/\n/g, '<br>');
+            
+            document.getElementById('details-modal').classList.add('active');
+        }
+        
+        // فتح نافذة التعديل/الإضافة
+        function openEditModal(member = null) {
+            const modal = document.getElementById('edit-modal');
+            const form = document.getElementById('faculty-form');
+            const title = document.getElementById('edit-modal-title');
+            
+            if (member) {
+                // وضع التعديل
+                title.textContent = 'تعديل بيانات العضو';
+                document.getElementById('faculty-name').value = member.name;
+                document.getElementById('faculty-rank').value = getRankValue(member.rank);
+                document.getElementById('faculty-specialization').value = getSpecializationValue(member.specialization);
+                document.getElementById('faculty-email').value = member.email;
+                document.getElementById('faculty-phone').value = member.phone;
+                document.getElementById('faculty-office').value = member.office;
+                document.getElementById('faculty-courses').value = member.courses.join(', ');
+                document.getElementById('faculty-office-hours').value = member.officeHours;
+                
+                currentFacultyMember = member;
+                isEditing = true;
+            } else {
+                // وضع الإضافة
+                title.textContent = 'إضافة عضو جديد';
+                form.reset();
+                currentFacultyMember = null;
+                isEditing = false;
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        // حفظ بيانات العضو
+        function saveFacultyData() {
+            const name = document.getElementById('faculty-name').value;
+            const rank = document.getElementById('faculty-rank').value;
+            const specialization = document.getElementById('faculty-specialization').value;
+            const email = document.getElementById('faculty-email').value;
+            const phone = document.getElementById('faculty-phone').value;
+            const office = document.getElementById('faculty-office').value;
+            const courses = document.getElementById('faculty-courses').value.split(',').map(c => c.trim());
+            const officeHours = document.getElementById('faculty-office-hours').value;
+            
+            if (!name || !rank || !specialization || !email || !phone || !office) {
+                alert('يرجى ملء جميع الحقول الإلزامية');
+                return;
+            }
+            
+            if (isEditing && currentFacultyMember) {
+                // تحديث البيانات
+                currentFacultyMember.name = name;
+                currentFacultyMember.rank = getRankText(rank);
+                currentFacultyMember.specialization = getSpecializationText(specialization);
+                currentFacultyMember.email = email;
+                currentFacultyMember.phone = phone;
+                currentFacultyMember.office = office;
+                currentFacultyMember.courses = courses;
+                currentFacultyMember.officeHours = officeHours;
+                
+                alert('تم تحديث بيانات العضو بنجاح');
+            } else {
+                // إضافة عضو جديد
+                const newMember = {
+                    id: Date.now(), // استخدام الطابع الزمني كمعرف مؤقت
+                    name: name,
+                    rank: getRankText(rank),
+                    specialization: getSpecializationText(specialization),
+                    email: email,
+                    phone: phone,
+                    office: office,
+                    courses: courses,
+                    officeHours: officeHours
+                };
+                
+                // تحديد الفئة بناءً على الرتبة
+                let category = 'assistants';
+                if (rank === 'lecturer') category = 'lecturers';
+                else if (['professor', 'associate-professor', 'assistant-professor'].includes(rank)) category = 'professors';
+                
+                facultyData[category].push(newMember);
+                alert('تم إضافة العضو الجديد بنجاح');
+            }
+            
+            closeModal('edit-modal');
+            // في تطبيق حقيقي، سيتم إعادة تحميل البيانات أو تحديث الواجهة
+        }
+        
+        // إغلاق النافذة المنبثقة
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // تحويل قيمة الرتبة إلى نص
+        function getRankText(rankValue) {
+            const rankMap = {
+                'professor': 'أستاذ',
+                'associate-professor': 'أستاذ مشارك',
+                'assistant-professor': 'أستاذ مساعد',
+                'lecturer': 'محاضر',
+                'teaching-assistant': 'معيد'
+            };
+            return rankMap[rankValue] || rankValue;
+        }
+        
+        // تحويل نص الرتبة إلى قيمة
+        function getRankValue(rankText) {
+            const rankMap = {
+                'أستاذ': 'professor',
+                'أستاذ مشارك': 'associate-professor',
+                'أستاذ مساعد': 'assistant-professor',
+                'محاضر': 'lecturer',
+                'معيد': 'teaching-assistant'
+            };
+            return rankMap[rankText] || rankText;
+        }
+        
+        // تحويل قيمة التخصص إلى نص
+        function getSpecializationText(specializationValue) {
+            const specializationMap = {
+                'computer': 'هندسة الحاسوب',
+                'software': 'هندسة البرمجيات',
+                'networks': 'هندسة الشبكات',
+                'electronics': 'هندسة الإلكترونيات'
+            };
+            return specializationMap[specializationValue] || specializationValue;
+        }
+        
+        // تحويل نص التخصص إلى قيمة
+        function getSpecializationValue(specializationText) {
+            const specializationMap = {
+                'هندسة الحاسوب': 'computer',
+                'هندسة البرمجيات': 'software',
+                'هندسة الشبكات': 'networks',
+                'هندسة الإلكترونيات': 'electronics'
+            };
+            return specializationMap[specializationText] || specializationText;
+        }
+    </script>
+</body>
+</html>
